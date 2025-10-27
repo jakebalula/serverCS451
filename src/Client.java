@@ -3,15 +3,13 @@
  * File: Client.java
  * Author: Jake Balula
  * Course: CS451
- * Date: 10/16
- *
+ * Date: 10/20
  * Description:
  * This program simulates the server/client side of a basic chat
  * system using the client-server model. Both processes run in
  * separate windows and exchange messages until both enter "bye".
  * ---------------------------------------------------------------
  */
-
 import java.io.*;
 import java.net.*;
 import java.util.Scanner;
@@ -57,7 +55,7 @@ public class Client {
         if (serverText == null) break;
         System.out.println(serverName + ": " + serverText);
 
-        if (serverText.equals("bye")){
+        if (serverText.equalsIgnoreCase("bye")){
           serverEnd = true;
         }
 

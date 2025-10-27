@@ -4,7 +4,6 @@
  * Author: Jake Balula
  * Course: CS451
  * Date: 10/16
- *
  * Description:
  * This program simulates the server/client side of a basic chat
  * system using the client-server model. Both processes run in
@@ -53,19 +52,21 @@ public class Server{
           clientEnd = true;
         }
 
-        //Server sends a response
-        System.out.print(serverName + ": ");
-        String serverText = scan.nextLine();
-        out.println(serverText);
-
-        if (serverText.equals("bye")){
-          serverEnd = true;
-        }
-
         //Both say bye, exit the loop
-        if (clientEnd && serverEnd){
+        if (clientEnd && serverEnd) {
           System.out.println("Both said bye, server shutting down");
           break;
+        }
+
+        // Server sends a response only if it hasn't said bye yet
+        if (!serverEnd) {
+          System.out.print(serverName + ": ");
+          String serverText = scan.nextLine();
+          out.println(serverText);
+
+          if (serverText.equalsIgnoreCase("bye")){
+            serverEnd = true;
+          }
         }
       }
       input.close();
